@@ -71,8 +71,28 @@ public class GraphTests
 
         var dist = g.Dijkstra(0);
 
-        Assert.Equal(new[] { 0, 7, 3, 9, int.MaxValue }, dist);
+        Assert.Equal(new[] { 0, 7, 3, 9, long.MaxValue }, dist);
     }
+
+    [Fact]
+    public void Dijkstra_does_not_overflow_on_large_weights()
+    {
+        var g = new Graph(3, directed: true);
+        g.AddEdge(0, 1, int.MaxValue - 1);
+        g.AddEdge(1, 2, 10);
+
+        var dist = g.Dijkstra(0);
+
+        Assert.Equal(new[] { 0L, int.MaxValue - 1L, int.MaxValue + 9L }, dist);
+    }
+
+    [Fact]
+    public void ShortestPath_to_itself_is_single_vertex() =>
+        Assert.Equal(new[] { 4 }, Sample().ShortestPathUnweighted(4, 4));
+
+    [Fact]
+    public void Unknown_vertex_is_rejected() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => Sample().Bfs(6));
 
     [Fact]
     public void Negative_weight_is_rejected() =>

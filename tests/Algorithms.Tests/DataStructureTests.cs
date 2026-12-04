@@ -59,6 +59,20 @@ public class SinglyLinkedListTests
     }
 
     [Fact]
+    public void Removing_the_tail_keeps_AddLast_working()
+    {
+        var list = new SinglyLinkedList<int>();
+        list.AddLast(1);
+        list.AddLast(2);
+
+        Assert.True(list.Remove(2));
+        list.AddLast(3);
+
+        Assert.Equal(new[] { 1, 3 }, list);
+        Assert.Equal(3, list.Last);
+    }
+
+    [Fact]
     public void RemoveFirst_on_empty_throws() =>
         Assert.Throws<InvalidOperationException>(() => new SinglyLinkedList<int>().RemoveFirst());
 }
@@ -146,6 +160,10 @@ public class BinarySearchTreeTests
 
 public class MinHeapTests
 {
+    [Fact]
+    public void Pop_on_empty_throws() =>
+        Assert.Throws<InvalidOperationException>(() => new MinHeap<int>().Pop());
+
     [Fact]
     public void Pops_in_ascending_order()
     {

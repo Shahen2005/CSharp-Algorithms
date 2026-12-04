@@ -47,6 +47,20 @@ public class SortingTests
         Assert.Equal(new[] { 1, 1, 3, 3, 3 }, duplicates);
     }
 
+    [Fact]
+    public void Merge_sort_is_stable()
+    {
+        var words = new[] { "bb", "a2", "cc", "a1", "dd", "a3" };
+
+        new MergeSorter().Sort(words, Comparer<string>.Create((x, y) => x[0].CompareTo(y[0])));
+
+        Assert.Equal(new[] { "a2", "a1", "a3", "bb", "cc", "dd" }, words);
+    }
+
+    [Theory, MemberData(nameof(Sorters))]
+    public void Null_array_is_rejected(ISorter sorter) =>
+        Assert.Throws<ArgumentNullException>(() => sorter.Sort<int>(null!));
+
     [Theory, MemberData(nameof(Sorters))]
     public void Supports_custom_comparer(ISorter sorter)
     {

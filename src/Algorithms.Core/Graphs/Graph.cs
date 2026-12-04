@@ -74,12 +74,12 @@ public class Graph
     }
 
     /// <summary>Shortest path lengths from source (Dijkstra with a min-heap). O((V + E) log V).
-    /// Unreachable vertices get int.MaxValue.</summary>
-    public int[] Dijkstra(int source)
+    /// Distances are long, so a sum of int weights cannot overflow. Unreachable vertices get long.MaxValue.</summary>
+    public long[] Dijkstra(int source)
     {
         Validate(source);
-        var dist = Enumerable.Repeat(int.MaxValue, VertexCount).ToArray();
-        var heap = new MinHeap<(int Dist, int Vertex)>();
+        var dist = Enumerable.Repeat(long.MaxValue, VertexCount).ToArray();
+        var heap = new MinHeap<(long Dist, int Vertex)>();
 
         dist[source] = 0;
         heap.Push((0, source));
@@ -91,7 +91,7 @@ public class Graph
 
             foreach (var (to, w) in _adj[v])
             {
-                int nd = d + w;
+                long nd = d + w;
                 if (nd < dist[to])
                 {
                     dist[to] = nd;
